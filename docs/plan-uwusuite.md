@@ -56,5 +56,6 @@ Requisit-Posen (je App eine): Box (Suite/Website) · Brief (Mail) · Handspiegel
 - [x] Entscheidungen, Plan
 - [ ] Phase 1: 12 neue Posen generiert und freigegeben (05.12.). Lorin nimmt die Flash-Fassungen (gemini-3.1-flash-image), außer bei der Lupe (Pro, weil Nyu dort wirklich durch die Lupe schaut). Terminal: Laptop von hinten, MinifyX-X als silbernes Deckel-Logo wie bei einem Mac (lokal umgefärbt).
   - [x] Quellen in `assets-src/` (verlustfreies WebP, 10 alte + 12 neue Posen), `scripts/build.py` stellt frei, setzt den weißen Stickerrand mit leichtem Schatten und schreibt `assets/<pose>.webp` und `@2x` (512 px, alle ≤ 36 KB).
-  - [ ] Icon-Vergleichsbogen, dann die Zuordnung festziehen.
+  - [x] Icon-Entwurf 1 in `docs/icon-entwurf/` (Bogen `bogen.webp`, SVGs aus `gen.py`): Kachel bleibt, Symbol mit weißem Rand, 1–2 Funkel/Herz. Mirror zeigt ein Handy mit Funkwellen statt Handspiegel (der sah aus wie eine Lupe). 16/32 px brauchen später einen kleinen Schnitt ohne Requisiten.
+  - [ ] Lorin gibt die Icons frei, dann die Zuordnung festziehen.
   - Hinweis: Die 10 alten Posen sind nur ca. 250 px groß und wirken bei @2x etwas weich. Bei Bedarf hochskalieren oder neu generieren.
