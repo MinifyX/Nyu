@@ -54,4 +54,4 @@ Requisit-Posen (je App eine): Box (Suite/Website) · Brief (Mail) · Handspiegel
 ## Stand
 
 - [x] Entscheidungen, Plan
-- [ ] Phase 1
+- [ ] Phase 1: 12 neue Posen generiert und inhaltlich freigegeben (05.12.). Lorin nimmt die Flash-Fassungen (gemini-3.1-flash-image), nicht Pro. Terminal: Laptop von hinten mit MinifyX-X (minifyx-flach) auf dem Deckel. Rohbilder liegen noch im Scratchpad der Sitzung, als Nächstes nach `assets-src/` übernehmen.
