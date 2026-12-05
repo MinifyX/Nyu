@@ -1,0 +1,639 @@
+/* Nyu, das Maskottchen der Farbwelt MinifyX (komponenten/nyu.tsx, logik/nyu.ts). Präfix `nyu-`.
+   Nur in MinifyX und nur, wenn Nyu nicht abgeschaltet ist (data-nyu="aus"); bewegt nur bei voller Bewegung.
+   Die Bilder sind feste Kunst mit weißem Rand, sie sehen hell und dunkel gleich aus. */
+
+/* ---------------------------------------------------------------- Sichtbarkeit */
+
+.nyu-bild {
+  display: none;
+  user-select: none;
+  pointer-events: none;
+}
+:root[data-farbwelt='minifyx']:not([data-nyu='aus']) .nyu-bild {
+  display: block;
+}
+/* Wo Nyu ein Symbol ersetzt, verschwindet das Symbol (und umgekehrt außerhalb von MinifyX). */
+:root[data-farbwelt='minifyx']:not([data-nyu='aus']) .nyu-statt {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- Kleine Posen
+   Jede Pose hat zwei Bewegungen mit verschiedenen Takten (eigene Eigenschaften rotate/scale/translate), so
+   wiederholt sich nichts steif im Gleichschritt. */
+
+/* Ladeanzeige: Nyus Kopf wippt neugierig neben dem Text. */
+.nyu-laden {
+  width: 30px;
+  height: auto;
+  transform-origin: 50% 90%;
+}
+:root[data-bewegung='voll'] .nyu-laden {
+  animation:
+    nyu-kopfwippen 1.5s cubic-bezier(0.45, 0, 0.4, 1) infinite,
+    nyu-hoepfchen 0.75s cubic-bezier(0.3, 0, 0.5, 1) infinite alternate;
+}
+
+/* Leerzustand: Nyu schläft; einatmen schneller als ausatmen, dazu ganz langsames Treiben. */
+.nyu-leer,
+.nyu-leer-klein {
+  height: auto;
+  transform-origin: 50% 100%;
+}
+.nyu-leer {
+  width: 132px;
+  margin-bottom: 2px;
+}
+.nyu-leer-klein {
+  width: 54px;
+}
+:root[data-bewegung='voll'] :is(.nyu-leer, .nyu-leer-klein) {
+  animation:
+    nyu-schlafatmen 4.2s cubic-bezier(0.4, 0, 0.3, 1) infinite,
+    nyu-treiben 9s ease-in-out infinite alternate;
+}
+
+/* Anmeldung und Credits: Nyu winkt, wiegt sich und federt leicht. */
+.nyu-winkt {
+  width: 96px;
+  height: auto;
+  transform-origin: 50% 100%;
+}
+:root[data-bewegung='voll'] .nyu-winkt {
+  animation:
+    nyu-wiegen 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate,
+    nyu-federn 1.4s cubic-bezier(0.3, 0, 0.6, 1) infinite alternate,
+    nyu-atmen-fein 1.9s ease-in-out infinite alternate;
+}
+
+/* Credits: Nyu winkt rechts neben dem Namen. */
+.nyu-credits {
+  margin-left: auto;
+  width: 64px;
+}
+
+/* Anmeldung im Portal: Nyu sitzt winkend auf der oberen Kante der Karte. */
+.pt-anmeldung {
+  position: relative;
+}
+.nyu-anmeldung {
+  position: absolute;
+  top: -92px;
+  right: 22px;
+  width: 64px;
+}
+
+/* Leere Liste in einer Zeile: kleine schlafende Nyu vor dem Text. */
+.nyu-leerzeile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------------------------------------------------------------- Bühne */
+
+.nyu-buehne {
+  position: fixed;
+  z-index: 45; /* über Seite und Kopfleiste, unter Dialogen (50) und Konfetti (1000) */
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgb(75 29 63 / 18%));
+  --nyu-schwung: 1;
+  --nyu-tiefe: 8%;
+}
+:root:not([data-farbwelt='minifyx']) .nyu-buehne,
+:root[data-nyu='aus'] .nyu-buehne,
+:root:not([data-bewegung='voll']) .nyu-buehne {
+  display: none;
+}
+/* innen: richtet Nyu zum Rand aus (und spiegelt sie manchmal) */
+.nyu-buehne-innen {
+  position: absolute;
+  inset: 0;
+}
+/* Körper: der Weg (hoch, umschauen, abtauchen) plus Dehnen und Stauchen */
+.nyu-koerper {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  transform-origin: 50% 100%;
+}
+/* Bild: Atmen und Wackeln obendrauf, in anderem Takt */
+.nyu-buehne .nyu-bild {
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 100%;
+  animation:
+    nyu-atmen-fein 1.7s ease-in-out infinite alternate,
+    nyu-wackeln 2.3s ease-in-out infinite alternate;
+}
+
+/* Gucken von unten: federt aus dem unteren Rand, schaut sich um, reckt sich, duckt sich weg. Die Bühne
+   schneidet, darum wirkt es, als käme sie hinter dem Fensterrand hervor. */
+.nyu-buehne[data-rand] {
+  overflow: hidden;
+}
+.nyu-buehne[data-rand='unten'] {
+  bottom: 0;
+  left: calc(var(--nyu-entlang, 0.5) * (100vw - 150px));
+  width: 150px;
+  height: 104px;
+}
+.nyu-buehne[data-rand] .nyu-koerper {
+  animation:
+    nyu-gucken var(--nyu-ms, 4200ms) both,
+    nyu-gucken-dehnen var(--nyu-ms, 4200ms) both;
+}
+.nyu-buehne[data-rand='unten'][data-spiegel] .nyu-buehne-innen {
+  transform: scaleX(-1);
+}
+
+/* Von rechts: um 90° gedreht, Kopf voran. */
+.nyu-buehne[data-rand='rechts'] {
+  right: 0;
+  top: calc(var(--nyu-entlang, 0.5) * (100vh - 190px) + 40px);
+  width: 104px;
+  height: 150px;
+}
+.nyu-buehne[data-rand='rechts'] .nyu-buehne-innen {
+  inset: auto;
+  left: -23px;
+  top: 23px;
+  width: 150px;
+  height: 104px;
+  transform: rotate(-90deg);
+}
+.nyu-buehne[data-rand='rechts'][data-spiegel] .nyu-buehne-innen {
+  transform: rotate(-90deg) scaleX(-1);
+}
+
+/* Von oben: hängt kopfüber unter der Kopfleiste. */
+.nyu-buehne[data-rand='oben'] {
+  top: 56px;
+  left: calc(var(--nyu-entlang, 0.5) * (100vw - 150px));
+  width: 150px;
+  height: 104px;
+}
+.nyu-buehne[data-rand='oben'] .nyu-buehne-innen {
+  transform: rotate(180deg);
+}
+.nyu-buehne[data-rand='oben'][data-spiegel] .nyu-buehne-innen {
+  transform: rotate(180deg) scaleX(-1);
+}
+
+/* Gruß beim Start: unten rechts, hüpft vor Freude, winkt, taucht mit Anlauf wieder ab. */
+.nyu-buehne[data-art='gruss'] {
+  right: 24px;
+  bottom: 0;
+  width: 118px;
+  height: 214px;
+  overflow: hidden;
+}
+.nyu-buehne[data-art='gruss'] .nyu-koerper {
+  animation:
+    nyu-gruss var(--nyu-ms, 3800ms) both,
+    nyu-gruss-dehnen var(--nyu-ms, 3800ms) both;
+}
+
+/* Jubel: ploppt dort auf, wo das Konfetti fliegt, und hüpft mit Stauchen und Strecken. */
+.nyu-buehne[data-art='jubel'] {
+  left: var(--nyu-x, 50vw);
+  top: var(--nyu-y, 50vh);
+  width: 130px;
+  height: 180px;
+  margin: -170px 0 0 -65px;
+}
+.nyu-buehne[data-art='jubel'][data-spiegel] .nyu-buehne-innen {
+  transform: scaleX(-1);
+}
+.nyu-buehne[data-art='jubel'] .nyu-koerper {
+  animation:
+    nyu-jubel var(--nyu-ms, 2400ms) both,
+    nyu-jubel-dehnen var(--nyu-ms, 2400ms) both;
+}
+
+/* Logo hüpft beim Seitenwechsel (app.tsx). */
+:root[data-farbwelt='minifyx']:not([data-nyu='aus'])[data-bewegung='voll'] .nyu-hopst {
+  animation: nyu-hopsen 0.6s both;
+}
+
+/* ---------------------------------------------------------------- Bewegungen
+   FEDER = Feder mit leichtem Überschwingen, SPRUNG = kräftiger. Pro Schlüsselbild gilt die Kurve bis zum
+   nächsten; so wechseln Federn, Schweben und schnelles Abtauchen innerhalb eines Auftritts. */
+
+@keyframes nyu-gucken {
+  0% {
+    transform: translateY(112%);
+    animation-timing-function: linear(
+      0,
+      0.22 7%,
+      0.56 14%,
+      0.86 22%,
+      1.04 30%,
+      1.09 36%,
+      1.07 42%,
+      1.02 50%,
+      0.985 60%,
+      0.98 68%,
+      0.995 80%,
+      1
+    );
+  }
+  20% {
+    transform: translateY(var(--nyu-tiefe));
+    animation-timing-function: cubic-bezier(0.45, 0, 0.35, 1);
+  }
+  31%,
+  38% {
+    transform: translateY(var(--nyu-tiefe)) translateX(calc(var(--nyu-schwung) * -3px))
+      rotate(calc(var(--nyu-schwung) * -9deg));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  49%,
+  54% {
+    transform: translateY(var(--nyu-tiefe)) translateX(calc(var(--nyu-schwung) * 3px))
+      rotate(calc(var(--nyu-schwung) * 7deg));
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  63% {
+    transform: translateY(calc(var(--nyu-tiefe) - 7%)) rotate(calc(var(--nyu-schwung) * -2deg));
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  72% {
+    transform: translateY(var(--nyu-tiefe)) rotate(0deg);
+    animation-timing-function: ease-in-out;
+  }
+  80% {
+    transform: translateY(calc(var(--nyu-tiefe) - 4%)) rotate(calc(var(--nyu-schwung) * 2deg));
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4);
+  }
+  100% {
+    transform: translateY(116%) rotate(0deg);
+  }
+}
+@keyframes nyu-gucken-dehnen {
+  0%,
+  9% {
+    scale: 0.94 1.08;
+  }
+  20% {
+    scale: 1.06 0.94;
+  }
+  27%,
+  60% {
+    scale: 1;
+  }
+  63% {
+    scale: 0.97 1.04;
+  }
+  70%,
+  78% {
+    scale: 1;
+  }
+  81% {
+    scale: 1.05 0.95;
+  }
+  90%,
+  100% {
+    scale: 0.94 1.08;
+  }
+}
+@keyframes nyu-gruss {
+  0% {
+    transform: translateY(105%);
+    animation-timing-function: linear(
+      0,
+      0.22 7%,
+      0.56 14%,
+      0.86 22%,
+      1.04 30%,
+      1.09 36%,
+      1.07 42%,
+      1.02 50%,
+      0.985 60%,
+      0.98 68%,
+      0.995 80%,
+      1
+    );
+  }
+  15% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  21% {
+    transform: translateY(-14px) rotate(-2deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  27% {
+    transform: translateY(0) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  35% {
+    transform: translateY(0) rotate(-6deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  45% {
+    transform: translateY(0) rotate(5deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  54% {
+    transform: translateY(0) rotate(-3.5deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  62% {
+    transform: translateY(0) rotate(2deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  70%,
+  78% {
+    transform: translateY(0) rotate(0deg);
+    animation-timing-function: ease-in-out;
+  }
+  83% {
+    transform: translateY(4%) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4);
+  }
+  100% {
+    transform: translateY(108%) rotate(0deg);
+  }
+}
+@keyframes nyu-gruss-dehnen {
+  0%,
+  8% {
+    scale: 0.94 1.08;
+  }
+  15% {
+    scale: 1.06 0.94;
+  }
+  18% {
+    scale: 0.95 1.06;
+  }
+  24% {
+    scale: 1;
+  }
+  27% {
+    scale: 1.08 0.92;
+  }
+  31%,
+  80% {
+    scale: 1;
+  }
+  84% {
+    scale: 1.05 0.95;
+  }
+  92%,
+  100% {
+    scale: 0.94 1.08;
+  }
+}
+@keyframes nyu-jubel {
+  0% {
+    opacity: 0;
+    transform: translateY(46px);
+    animation-timing-function: linear(
+      0,
+      0.3 6%,
+      0.7 13%,
+      1.02 20%,
+      1.16 27%,
+      1.13 33%,
+      1.03 40%,
+      0.96 48%,
+      0.97 56%,
+      1.01 66%,
+      1.005 78%,
+      1
+    );
+  }
+  13% {
+    opacity: 1;
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  24% {
+    transform: translateY(-34px) rotate(calc(var(--nyu-schwung) * -7deg));
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  33% {
+    transform: translateY(0) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  43% {
+    transform: translateY(-22px) rotate(calc(var(--nyu-schwung) * 6deg));
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  51% {
+    transform: translateY(0) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  58% {
+    transform: translateY(-9px) rotate(calc(var(--nyu-schwung) * -3deg));
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  64%,
+  84% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes nyu-jubel-dehnen {
+  0% {
+    scale: 0.4;
+    animation-timing-function: linear(
+      0,
+      0.3 6%,
+      0.7 13%,
+      1.02 20%,
+      1.16 27%,
+      1.13 33%,
+      1.03 40%,
+      0.96 48%,
+      0.97 56%,
+      1.01 66%,
+      1.005 78%,
+      1
+    );
+  }
+  13% {
+    scale: 1;
+  }
+  16% {
+    scale: 1.08 0.9;
+  }
+  20% {
+    scale: 0.93 1.1;
+  }
+  27% {
+    scale: 1;
+  }
+  33% {
+    scale: 1.12 0.88;
+  }
+  37% {
+    scale: 0.96 1.06;
+  }
+  42% {
+    scale: 1;
+  }
+  51% {
+    scale: 1.08 0.92;
+  }
+  55%,
+  62% {
+    scale: 1;
+  }
+  64% {
+    scale: 1.04 0.96;
+  }
+  68%,
+  84% {
+    scale: 1;
+  }
+  100% {
+    scale: 0.8;
+  }
+}
+@keyframes nyu-hopsen {
+  0% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  35% {
+    transform: translateY(-6px) rotate(-6deg) scale(0.96, 1.06);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  60% {
+    transform: translateY(0) rotate(2deg) scale(1.08, 0.92);
+    animation-timing-function: linear(
+      0,
+      0.3 6%,
+      0.7 13%,
+      1.02 20%,
+      1.16 27%,
+      1.13 33%,
+      1.03 40%,
+      0.96 48%,
+      0.97 56%,
+      1.01 66%,
+      1.005 78%,
+      1
+    );
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Dauerbewegungen der Bilder */
+@keyframes nyu-atmen-fein {
+  from {
+    scale: 1;
+  }
+  to {
+    scale: 1.025 0.975;
+  }
+}
+@keyframes nyu-wackeln {
+  from {
+    rotate: -1.6deg;
+  }
+  to {
+    rotate: 1.8deg;
+  }
+}
+@keyframes nyu-kopfwippen {
+  0%,
+  100% {
+    rotate: -9deg;
+  }
+  28% {
+    rotate: 7deg;
+  }
+  42% {
+    rotate: 10deg;
+  }
+  70% {
+    rotate: -4deg;
+  }
+}
+@keyframes nyu-hoepfchen {
+  from {
+    translate: 0 0;
+    scale: 1.04 0.96;
+  }
+  to {
+    translate: 0 -3px;
+    scale: 0.98 1.03;
+  }
+}
+@keyframes nyu-schlafatmen {
+  0%,
+  100% {
+    scale: 1;
+  }
+  38% {
+    scale: 1.04 0.965;
+  }
+}
+@keyframes nyu-treiben {
+  from {
+    rotate: -1.2deg;
+    translate: -1px 0;
+  }
+  to {
+    rotate: 1.2deg;
+    translate: 1px 0;
+  }
+}
+@keyframes nyu-wiegen {
+  from {
+    rotate: -4deg;
+  }
+  to {
+    rotate: 3.5deg;
+  }
+}
+@keyframes nyu-federn {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -4px;
+  }
+}
+
+/* ---------------------------------------------------------------- Rig (komponenten/nyu-figur.tsx)
+   Noch in Arbeit, nur in der Werkstatt (nyu-werkstatt.html); im Produkt laufen bis dahin die Posen-Bilder. */
+
+.nyu-figur {
+  position: relative;
+  pointer-events: none;
+  user-select: none;
+}
+.nyu-welt {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.nyu-k,
+.nyu-k-bew {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.nyu-teil {
+  position: absolute;
+  max-width: none;
+}
+.nyu-v {
+  display: none;
+}
+.nyu-v[data-an] {
+  display: block;
+}
