@@ -51,19 +51,24 @@ const maskeVon = (fl, extra) => {
 
 // ---- Kopf ohne Züge: Züge mit Haut füllen
 const kopf = { data: Buffer.from(G.data), width: W, height: H };
-const loch = weiten(maskeVon([...augen, ...brauen, mund].filter(Boolean), falte), W, H, 5);
+const loch = weiten(maskeVon([...augen, ...brauen, mund].filter(Boolean), falte), W, H, 12);
 fuellen(kopf, loch);
-// leicht glätten, damit keine Füllstreifen bleiben
-for (let runde = 0; runde < 6; runde++) {
-  const alt = Buffer.from(kopf.data);
-  for (let p = 0; p < N; p++) {
-    if (!loch[p]) continue;
-    for (let c = 0; c < 3; c++) {
-      let s = 0, n = 0;
-      for (const d of [-1, 1, -W, W, 0]) { const q = p + d; if (q >= 0 && q < N) { s += alt[q * 4 + c]; n++; } }
-      kopf.data[p * 4 + c] = s / n;
-    }
-  }
+// Füllung ausgleichen (Laplace mit Überrelaxation): Haut und Wangenrot laufen weich ineinander, keine Streifen
+{
+  const punkte = [];
+  for (let p = 0; p < N; p++) if (loch[p]) punkte.push(p);
+  const f = [0, 1, 2].map((c) => Float32Array.from(punkte, (p) => kopf.data[p * 4 + c]));
+  const nr = new Int32Array(N).fill(-1);
+  punkte.forEach((p, i) => (nr[p] = i));
+  for (let runde = 0; runde < 500; runde++)
+    for (let c = 0; c < 3; c++)
+      for (let i = 0; i < punkte.length; i++) {
+        const p = punkte[i];
+        let s = 0;
+        for (const d of [-1, 1, -W, W]) { const q = p + d; s += nr[q] >= 0 ? f[c][nr[q]] : kopf.data[q * 4 + c]; }
+        f[c][i] += 1.9 * (s / 4 - f[c][i]);
+      }
+  punkte.forEach((p, i) => { for (let c = 0; c < 3; c++) kopf.data[p * 4 + c] = Math.round(f[c][i]); });
 }
 
 /** Zug als eigene Ebene: Deckkraft aus dem Abstand zur gefüllten Haut, Farbe entmischt. */
@@ -246,6 +251,55 @@ for (let y = 0; y < GRENZE; y++)
   const gr = new Uint8Array(N);
   for (const p of flaechenVon(km, W, H, 1)[0].pixel) gr[p] = 1;
   for (let p = 0; p < N; p++) if (!gr[p]) kopf.data[p * 4 + 3] = 0;
+}
+// Hals abtrennen: er gehört unter den Kragen und hängt am Torso, der Kopf liegt darüber
+{
+  const breite = (y) => { let a = -1, b = -1; for (let x = 0; x < W; x++) if (kopf.data[(y * W + x) * 4 + 3] > 128) { if (a < 0) a = x; b = x; } return [a, b]; };
+  let yu = H - 1;
+  while (breite(yu)[0] < 0) yu--;
+  let kinn = yu;
+  while (kinn > 0 && breite(kinn)[1] - breite(kinn)[0] < 0.4 * W) kinn--;
+  const [ha, hb] = breite(Math.min(yu, kinn + 12));
+  const hals = leer(W, H);
+  const HOCH = 70; // so weit reicht der Hals unter das Kinn (verdeckt)
+  for (let y = kinn - HOCH; y <= yu; y++)
+    for (let x = ha - 2; x <= hb + 2; x++) {
+      // oberhalb des Kinns nur Haut (ohne die dunkle Randlinie), schmaler als der Kopf
+      if (y < kinn + 8 && (x < ha + 18 || x > hb - 18)) continue;
+      const q = (Math.max(y, kinn + 8) * W + x) * 4;
+      kopf.data.copy(hals.data, (y * W + x) * 4, q, q + 4);
+    }
+  for (let y = kinn + 3; y <= yu; y++) for (let x = 0; x < W; x++) kopf.data[(y * W + x) * 4 + 3] = 0;
+  await schreibe('hals', hals, 2);
+  masse.kinn = OY + kinn;
+}
+// Menschenohren weg (die KI hat dem kahlen Kopf welche gemalt; Nyu hat Katzenohren): an der Wangenlinie
+// abschneiden und die Kontur dort nachziehen
+{
+  const linien = [
+    { seite: -1, pkt: [[56, 640], [74, 700], [109, 760], [134, 800], [146, 866], [166, 896]] },
+    { seite: 1, pkt: [[942, 640], [924, 700], [890, 760], [864, 800], [850, 866], [830, 896]] },
+  ];
+  const KONTUR = [84, 38, 34];
+  for (const { seite, pkt } of linien)
+    for (let y = pkt[0][1] - 30; y <= pkt[pkt.length - 1][1]; y++) {
+      let i = 0;
+      while (i < pkt.length - 2 && y > pkt[i + 1][1]) i++;
+      const [x0, y0] = pkt[i], [x1, y1] = pkt[i + 1];
+      const bx = y < pkt[0][1] ? pkt[0][0] : x0 + ((x1 - x0) * (y - y0)) / (y1 - y0);
+      for (let x = 0; x < W; x++) {
+        const a = (x - bx) * -seite; // > 0: innen
+        const q = (y * W + x) * 4;
+        if (!kopf.data[q + 3]) continue;
+        if (a < 0) kopf.data[q + 3] = y < pkt[0][1] ? kopf.data[q + 3] : 0;
+        else if (a < 8 && y >= pkt[0][1]) { kopf.data[q] = KONTUR[0]; kopf.data[q + 1] = KONTUR[1]; kopf.data[q + 2] = KONTUR[2]; }
+        else if (a < 44 && y < pkt[1][1] && lum(kopf.data[q], kopf.data[q + 1], kopf.data[q + 2]) < 150) {
+          // Reste der Ohrlinie innen: mit der Haut daneben übermalen
+          const h = (y * W + Math.round(bx - seite * 48)) * 4;
+          kopf.data.copy(kopf.data, q, h, h + 3);
+        }
+      }
+    }
 }
 await schreibe('kopf', kopf, 4);
 console.log('Schädel gestutzt um', gestutzt, 'Pixel');
