@@ -12,11 +12,11 @@ Privat. Branch `main`. Siehe README.md für den Inhalt.
 
 - `references/` bleibt unverändert als Vorlage. Neues entsteht außerhalb davon.
 - Der gemalte Stil der Posen gilt. Der flache SVG-Nyu in `references/uwusuite-svg/` ist nur der alte Stand.
-- Nyu erscheint nie bei Fehlern, Fehler bleiben sachlich. Animationen müssen sich abschalten lassen und `prefers-reduced-motion` beachten.
+- Nyu erscheint nie bei echten Fehlern (Laden fehlgeschlagen, Sicherheit, Datenverlust), die bleiben sachlich. Bei leichten Fehlern (offline, keine Treffer) darf sie bleiben. Animationen müssen sich abschalten lassen und `prefers-reduced-motion` beachten.
 - MinifyX-Design (`@minifyx/design`) enthält bewusst kein Maskottchen. Nyu gehört nicht dort hinein, sondern hierher.
-- Ob und wann UwUSuite-Design und die UwU-Apps auf den neuen Nyu umsteigen, ist offen. Vorher fragen.
+- Der Umstieg der UwUSuite auf den neuen Nyu ist entschieden, siehe `docs/plan-uwusuite.md`. Dort gilt: nur Posen, kein Rig. Bei leichten Fehlern darf Nyu bleiben.
 
 ## Offen
 
 - Die Liste, was im Rig noch fehlt, steht in der Nyu-Notiz im Memory des Rechners, auf dem JJKITAdmin entstanden ist. Beim Start dort nachlesen oder Lorin fragen.
-- Woher die gemalten Bilder stammen und unter welchen Bedingungen sie genutzt werden dürfen, ist hier nicht festgehalten.
+- Die Bilder bleiben privat (Lorin, 05.12.2026) und kommen nie in ein öffentliches Repo oder einen öffentlichen Tarball. Woher die gemalten Posen ursprünglich stammen, ist noch nicht festgehalten.
