@@ -202,7 +202,7 @@ const vorderhaar: Form = (pos, k) => {
     const l = 1 - weich(560, 800, x), r = weich(1290, 1520, x), m = 1 - l - r;
     const spitze = tief * tief;
     const w = l * (straehneL * tief + straehneL2 * spitze) + r * (straehneR * tief + straehneR2 * spitze) + m * pony * klemme((y - 420) / 500) * 0.8;
-    pos[i] += w * 330;
+    pos[i] += w * 250;
     pos[i + 1] -= Math.abs(w) * tief * 30;
   }
   // die Locke oben biegt sich für sich
@@ -220,7 +220,7 @@ const vorderhaar: Form = (pos, k) => {
 const haarHinten: Form = (pos, k) => {
   for (let i = 0; i < pos.length; i += 2) {
     const tief = klemme((pos[i + 1] - 560) / 720);
-    pos[i] += (k.f.haarHinten * tief + k.f.haarHinten2 * tief * tief) * 300;
+    pos[i] += (k.f.haarHinten * tief + k.f.haarHinten2 * tief * tief) * 230;
   }
 };
 const ohr = (seite: 'l' | 'r'): Form => (pos, k) => {

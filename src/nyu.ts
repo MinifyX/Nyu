@@ -181,7 +181,7 @@ export class Nyu {
 
   effekt(art: EffektArt): void {
     if (this.bewegung !== 'voll') return;
-    this.effekte.stoss(art);
+    this.effekte.stoss(art, true);
   }
 
   set ausschnitt(a: Ausschnitt) {

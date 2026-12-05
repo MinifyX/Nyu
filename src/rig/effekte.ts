@@ -37,6 +37,8 @@ export class Effekte {
     if (art === this.dauerArt) return;
     this.dauerArt = art;
     this.naechstes = 0;
+    // was vom alten Ausdruck noch schwebt, klingt rasch aus
+    for (const n of this.netze) if (n.lebt) n.t < 0 ? (n.lebt = false) : (n.dauer = Math.min(n.dauer, n.t + 0.25));
   }
 
   leere(): void {
@@ -49,20 +51,21 @@ export class Effekte {
     Object.assign(n, { lebt: true, t: 0, dauer: 1, vx: 0, vy: 0, g: 100, dreh: 0, vdreh: 0, welle: 0, puls: false, alpha: 0 }, v, { bild: `:${bild}` });
   }
 
-  /** Einmaliger Schub. */
-  stoss(art: EffektArt): void {
+  /** Einmaliger Schub; `viel` für den Schub auf Knopfdruck oder aus einer Geste. */
+  stoss(art: EffektArt, viel = false): void {
+    const menge = viel ? 7 : 3;
     const z = this.zufall;
     const rund = (r0: number, r1: number) => {
       const w = -Math.PI * (0.05 + z() * 0.9) , r = r0 + z() * (r1 - r0);
       return [K.x + Math.cos(w) * r * 1.15, K.y + Math.sin(w) * r] as const;
     };
     if (art === 'herzen')
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < menge; i++) {
         const [x, y] = rund(520, 680);
         this.neu('herz', { x, y: y + 120, vy: -150 - z() * 90, vx: (z() - 0.5) * 60, g: 120 + z() * 100, dauer: 1.5 + z() * 0.7, t: -i * 0.12, welle: 20 + z() * 20, dreh: (z() - 0.5) * 0.5 });
       }
     else if (art === 'funkeln')
-      for (let i = 0; i < 7; i++) {
+      for (let i = 0; i < menge; i++) {
         const [x, y] = rund(560, 760);
         this.neu('stern', { x, y: y + 60, g: 130 + z() * 150, dauer: 0.8 + z() * 0.5, t: -i * 0.09, puls: true, vdreh: (z() - 0.5) * 1.2 });
       }
@@ -82,7 +85,7 @@ export class Effekte {
   schritt(dt: number, kopf: Mat): void {
     if (this.dauerArt && (this.naechstes -= dt) <= 0) {
       this.stoss(this.dauerArt);
-      this.naechstes = { herzen: 0.9, funkeln: 0.75, zzz: 1.65, ausruf: 1e9, noten: 1.1, tropfen: 2.2, frage: 2.5 }[this.dauerArt];
+      this.naechstes = { herzen: 0.75, funkeln: 0.6, zzz: 1.65, ausruf: 1e9, noten: 1.1, tropfen: 2.2, frage: 2.5 }[this.dauerArt];
     }
     for (const n of this.netze) {
       if (!n.lebt) continue;

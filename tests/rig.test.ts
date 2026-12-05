@@ -134,7 +134,7 @@ describe('Effekte', () => {
   it('entstehen, hängen am Kopf und vergehen wieder', () => {
     let s = 7;
     const e = new Effekte(() => ((s = (s * 16807) % 2147483647) / 2147483647));
-    e.stoss('herzen');
+    e.stoss('herzen', true);
     e.schritt(0.8, [1, 0, 0, 1, 100, 0]);
     const lebend = e.netze.filter((n) => n.alpha > 0);
     expect(lebend.length).toBeGreaterThan(3);

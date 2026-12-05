@@ -5,7 +5,85 @@ Dieses Repo ist ihr eigenes Zuhause. Hier liegen alle Bilder, das Rig (die Figur
 
 ## Stand
 
-Bisher liegen hier nur Referenzen. Das Paket und das Rig entstehen hier neu.
+Das Rig ist fertig und läuft im Browser: Nyu als Figur aus 35 Teilen, stufenlos bewegbar über Parameter
+(Kopf in drei Achsen, Augen, Brauen, Mund, Arme, Ohren, Schweif …), mit Physik, Ausdrücken, Gesten, Effekten,
+Webcam-Tracking und Lipsync. Dazu gibt es eine React-Komponente und einen Ebenen-Export als PSD für Live2D.
+
+```bash
+pnpm install
+pnpm dev          # Studio unter http://localhost:5183
+pnpm test         # Vitest (Rig, Steuerung, Tracking-Abbildung)
+pnpm typecheck
+pnpm psd          # dist/nyu-ebenen.psd (2080 × 2960, 47 Ebenen in Gruppen)
+```
+
+### Studio und VTuber-Betrieb
+
+`pnpm dev` öffnet das Studio: Ausdrücke (Tasten 0–8), Gesten (Q W E R T Z), Effekte (A S D F G H J),
+Ausschnitt, Hintergrund, Regler für jeden Parameter. **C** startet das Gesichtstracking über die Webcam,
+**M** den Lipsync über das Mikrofon, **K** legt die jetzige Kopfhaltung als Mitte fest. Bild und Ton werden nur
+im Browser ausgewertet und nirgends hingeschickt.
+
+Als OBS-Browserquelle: `http://localhost:5183/?obs` (durchsichtig, ohne Bedienfeld). Angaben in der Adresse:
+
+| Angabe | Werte |
+|---|---|
+| `ausschnitt` | `ganz`, `bueste`, `kopf` |
+| `bg` | `transparent`, `gruen`, `magenta`, `blau`, `dunkel`, `hell` |
+| `kamera=1`, `mikro=1` | Tracking und Lipsync gleich starten |
+| `bewegung` | `auto` (wie System), `voll`, `ruhig`, `aus` |
+| `ausdruck` | Name eines Ausdrucks, z. B. `froh` |
+
+OBS gibt seiner Browserquelle von sich aus keine Kamera. Entweder OBS mit `--use-fake-ui-for-media-stream`
+starten oder das Studio im Browser laufen lassen (Hintergrund Grün) und das Fenster in OBS mit Chroma-Key aufnehmen.
+Das Erkennungsmodell (3,7 MB) kommt beim ersten Start von Google; `pnpm tracking-modell` legt es lokal ab,
+dann läuft alles ohne Netz.
+
+### In einer App
+
+```tsx
+import { Nyu } from '@minifyx/nyu/react';
+
+<Nyu ausdruck="froh" ausschnitt="bueste" schaerfe={0.5} beschriftung="Nyu freut sich" />
+```
+
+Ohne React: `Nyu.lade({ flaeche })` aus `@minifyx/nyu`, dann `nyu.ausdruck = 'glitzer'`, `nyu.geste('winken')`,
+`nyu.effekt('herzen')`, `nyu.setze({ kopfX: 12 })`. `bewegung: 'auto'` (Standard) zeigt ein Standbild, wenn das
+System „Bewegung reduzieren" meldet; `'aus'` schaltet Animationen ganz ab.
+
+### Aufbau
+
+| Ordner | Inhalt |
+|---|---|
+| `teile/` | Die Teilbilder (WebP, verlustfrei) im Modellraum 2080 × 2960, Lage in `teile.json`, Augenmaße in `gesicht.json` |
+| `src/rig/` | Parameter, Modell (Netze, Knochen, Verformer), Physik, Mund, Effekte |
+| `src/gl/` | WebGL2-Zeichner |
+| `src/steuerung/` | Eigenleben (Atmen, Blinzeln …), Ausdrücke, Gesten |
+| `src/verfolgung/` | Webcam-Tracking (MediaPipe), Lipsync, Umrechnung in Parameter |
+| `src/react/` | React-Komponente |
+| `studio/` | Studio-Seite |
+| `kunst/` | Vorlage und Rohbilder, aus denen die Teile geschnitten sind |
+| `tools/` | Werkzeuge: Teile aus der Vorlage schneiden (`pnpm teile`), PSD schreiben, Prüfbilder |
+| `references/` | Unveränderte Vorlagen aus JJKITAdmin und UwUSuite (siehe unten) |
+
+Die Parameter tragen in `src/rig/parameter.ts` die Namen ihrer Live2D-Gegenstücke (`ParamAngleX` …). Wer Nyu in
+Cubism riggen will, nimmt die PSD als Ausgangspunkt; die Ebenen heißen wie die Teile hier.
+
+### Herkunft der Bilder
+
+Die Posen und Bögen unter `references/` sind die ursprünglichen gemalten Bilder. Für das Rig waren sie zu klein
+(Kopf 115 px breit). Die Vorlage `kunst/roh/master.webp` und die Ebenen daraus (`kunst/roh/k*`, `b*`, `h1-haende`)
+sind am 05.12.2026 mit dem KI-Bildmodell Seedream 5.5 (über ElevenLabs) nach diesen Referenzen erzeugt und per
+Skript freigestellt, ausgerichtet und zerlegt worden. Mund, Sternaugen, Wangenrot und Effekte zeichnet der Code.
+
+### Bekannte Grenzen
+
+- Das Tracking ist mit erfundenen Messpunkten getestet, nicht vor einer echten Kamera. Vorzeichen und Stärke
+  stehen in `src/verfolgung/abbildung.ts`.
+- Beine und Füße bleiben am Boden und wiegen nur mit; laufen oder sitzen kann Nyu nicht.
+- Die Kordeln am Hoodie sind Teil des Torsos und schwingen nicht mit.
+
+## Referenzen
 
 | Ordner | Inhalt | Herkunft |
 |---|---|---|
