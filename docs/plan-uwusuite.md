@@ -8,7 +8,7 @@ Stand 05.12.2026. Erst wird alles im Nyu-Repo und in UwUSuite-Design fertig, dan
 |---|---|
 | App-Bezug | Beides: Allgemeine Posen für Zustände (leer, fertig, laden, Abschied …) plus je App eine Pose mit Requisit (Nyu mit Brief, Schloss, Terminal …) für Willkommen, Onboarding und den Über-Dialog. |
 | Umfang | In-App-Illustrationen, Website + Styleguide und Server-Weboberflächen |
-| App-Icons | Neu für alle Apps, in derselben Runde. Der Hintergrund bleibt, Nyu kommt aus dem Icon raus und wird durch ein aussagekräftiges Symbol ersetzt. Claude schlägt die Symbole vor (Vergleichsbogen), Lorin gibt sie frei. |
+| App-Icons | Neu für alle Apps, in derselben Runde. Der Hintergrund bleibt, Nyu kommt aus dem Icon raus und wird durch ein aussagekräftiges Symbol ersetzt. Ausnahme: UwUMail behält den Katzen-Umschlag (06.12.). Claude schlägt die Symbole vor (Vergleichsbogen), Lorin gibt sie frei. |
 | Format | Nur gemalte Posen als Bilder, höchstens leichte CSS-Animation mit `prefers-reduced-motion`. Das Rig kommt nicht in die UwU-Apps. |
 | Alter SVG-Nyu | Er wird ersetzt: `<Nyu shell=…>` fliegt raus, UwUSuite-Design wird 2.0.0. |
 | Dunkelmodus | Weißer Stickerrand um jede Pose, so sieht sie auf hellem und dunklem Grund gleich aus. |
@@ -57,6 +57,6 @@ Requisit-Posen (je App eine): Box (Suite/Website) · Brief (Mail) · Handspiegel
 - [ ] Phase 1: 12 neue Posen generiert und freigegeben (05.12.). Lorin nimmt die Flash-Fassungen (gemini-3.1-flash-image), außer bei der Lupe (Pro, weil Nyu dort wirklich durch die Lupe schaut). Terminal: Laptop von hinten, MinifyX-X als silbernes Deckel-Logo wie bei einem Mac (lokal umgefärbt).
   - [x] Quellen in `assets-src/` (verlustfreies WebP, 10 alte + 12 neue Posen), `scripts/build.py` stellt frei, setzt den weißen Stickerrand mit leichtem Schatten und schreibt `assets/<pose>.webp` und `@2x` (512 px, alle ≤ 36 KB).
   - [x] Icon-Entwurf 1 in `docs/icon-entwurf/` (Bogen `bogen.webp`, SVGs aus `gen.py`): Kachel bleibt, Symbol mit weißem Rand, 1–2 Funkel/Herz. Mirror zeigt ein Handy mit Funkwellen statt Handspiegel (der sah aus wie eine Lupe). 16/32 px brauchen später einen kleinen Schnitt ohne Requisiten.
-  - [x] Icons freigegeben (06.12.). Runde 2 für Mail (Umschlag mit geradem Herz), Auth (Schild mit Haken), RDP (Monitor mit Zeiger), Sync (Wolke mit zwei Kreispfeilen), Suite (2×2 App-Kacheln). Diese kommen aus `gen2.py`/`gen3.py`, die übrigen aus `gen.py`.
+  - [x] Icons freigegeben (06.12.). Ausnahme Mail: Das Icon bleibt unverändert (Umschlag mit Katzenohren und UwU-Gesicht, zu markant zum Ändern). Runde 2 für Auth (Schild mit Haken), RDP (Monitor mit Zeiger), Sync (Wolke mit zwei Kreispfeilen), Suite (2×2 App-Kacheln). Diese kommen aus `gen2.py`/`gen3.py`, die übrigen aus `gen.py`.
   - [ ] Zuordnung der Posen festziehen.
   - Hinweis: Die 10 alten Posen sind nur ca. 250 px groß und wirken bei @2x etwas weich. Bei Bedarf hochskalieren oder neu generieren.
