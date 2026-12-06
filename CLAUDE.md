@@ -1,12 +1,23 @@
 # Nyu-Repo
 
-Privat. Branch `main`. Siehe README.md für den Inhalt.
+Privat. Branch `main`. Siehe README.md für Inhalt und Bedienung.
 
 ## Ziel
 
-- Nyu bekommt hier ein eigenes Paket: Bilder, Rig und React-Komponenten, die Apps einbinden.
-- Das Rig wird hier fertig gebaut. Vorlage ist `references/jjkitadmin/code/nyu-rig.ts` mit den Teilen aus `references/jjkitadmin/rig-teile/`. Teilbilder sind am Skelett aufgehängt (Hüfte → Torso → Kopf/Arme/Hände, Hüfte → Beine/Schweif) und haben Federn, Blinzeln und Ohrzucken.
+- Nyu hat hier ihr eigenes Paket `@minifyx/nyu`: Bilder, Rig und React-Komponente, die Apps einbinden.
+- Das Rig steht (README „Aufbau"): Teile als Netze im Modellraum 2080 × 2960, bewegt über Parameter in
+  `src/rig/parameter.ts`. Das alte DOM-Rig unter `references/jjkitadmin/code/` ist nur noch Vorlage.
 - Erster Nutzer ist JJKITAdmin (`@minifyx/design`-Farbwelt). Dort wird später die eingebaute Kopie durch das Paket ersetzt.
+
+## Arbeiten am Rig
+
+- Teile nie von Hand ändern: Sie entstehen aus `kunst/roh/` über `pnpm teile` (`tools/ebenen.mjs`, `arme.mjs`,
+  `gesicht.mjs`, `haende.mjs`). Lage und Maße landen in `teile/teile.json` und `teile/gesicht.json`.
+- l/r heißt überall Bildschirm-links/-rechts. Positive Drehung = im Uhrzeigersinn.
+- Neue Bewegung = neuer Parameter in `parameter.ts` plus Verformer in `modell.ts`. Ausdrücke und Gesten setzen nur Parameter.
+- Ansehen: `pnpm dev`, in der Konsole steht `nyu` bereit (`nyu.setze({ kopfX: 30 })`). Prüfbild ohne Browser: `node tools/probe.mjs ziel.png <teile…>`.
+- Vor dem Commit: `pnpm typecheck && pnpm test` (läuft in unter einer Sekunde, so soll es bleiben).
+- Die PSD (`pnpm psd`) ist ein Erzeugnis und liegt nicht im Repo.
 
 ## Regeln
 
@@ -18,5 +29,6 @@ Privat. Branch `main`. Siehe README.md für den Inhalt.
 
 ## Offen
 
-- Die Liste, was im Rig noch fehlt, steht in der Nyu-Notiz im Memory des Rechners, auf dem JJKITAdmin entstanden ist. Beim Start dort nachlesen oder Lorin fragen.
-- Die Bilder bleiben privat (Lorin, 05.12.2026) und kommen nie in ein öffentliches Repo oder einen öffentlichen Tarball. Woher die gemalten Posen ursprünglich stammen, ist noch nicht festgehalten.
+- Tracking vor einer echten Kamera prüfen und nachstellen (`src/verfolgung/abbildung.ts`).
+- Für kleine Darstellungen in Apps verlustbehaftete, kleinere Teile ausliefern (jetzt 4,6 MB verlustfrei).
+- Die Bilder bleiben privat (Lorin, 05.12.2026) und kommen nie in ein öffentliches Repo oder einen öffentlichen Tarball. Woher die gemalten Posen ursprünglich stammen, ist noch nicht festgehalten; die Rig-Teile sind KI-erzeugt (README „Herkunft der Bilder").
