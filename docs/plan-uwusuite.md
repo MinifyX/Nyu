@@ -60,3 +60,4 @@ Requisit-Posen (je App eine): Box (Suite/Website) · Brief (Mail) · Handspiegel
   - [x] Icons freigegeben (06.12.). Ausnahme Mail: Das Icon bleibt unverändert (Umschlag mit Katzenohren und UwU-Gesicht, zu markant zum Ändern). Runde 2 für Auth (Schild mit Haken), RDP (Monitor mit Zeiger), Sync (Wolke mit zwei Kreispfeilen), Suite (2×2 App-Kacheln). Diese kommen aus `gen2.py`/`gen3.py`, die übrigen aus `gen.py`.
   - [ ] Zuordnung der Posen festziehen.
   - Hinweis: Die 10 alten Posen sind nur ca. 250 px groß und wirken bei @2x etwas weich. Bei Bedarf hochskalieren oder neu generieren.
+- [x] 12.12.2026: 7 Cameo-Posen für UwUMail (weihnacht, party, nacht, verschickt, papierkorb, freund, kamera), gemini-3.1-flash-image über ElevenLabs nach nyu-bogen + nyu-referenz-winkt, von Lorin ausgewählt; papierkorb ohne Winkehand nachbearbeitet.
