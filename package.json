@@ -1,6 +1,6 @@
 {
   "name": "@minifyx/nyu",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Nyu, das MinifyX-Maskottchen: Rig, Teilbilder und React-Komponente",
@@ -8,7 +8,9 @@
     ".": "./src/index.ts",
     "./react": "./src/react/Nyu.tsx",
     "./verfolgung": "./src/verfolgung/index.ts",
-    "./teile/*": "./teile/*"
+    "./teile/*": "./teile/*",
+    "./uwu": "./src/uwu.ts",
+    "./assets/*": "./assets/*"
   },
   "scripts": {
     "dev": "vite",
