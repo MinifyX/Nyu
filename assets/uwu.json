@@ -15,6 +15,10 @@
     "width": 256,
     "height": 208
   },
+  "freund": {
+    "width": 193,
+    "height": 256
+  },
   "froh": {
     "width": 256,
     "height": 214
@@ -29,6 +33,10 @@
   },
   "jubelt": {
     "width": 196,
+    "height": 256
+  },
+  "kamera": {
+    "width": 166,
     "height": 256
   },
   "lampe": {
@@ -47,8 +55,20 @@
     "width": 256,
     "height": 218
   },
+  "nacht": {
+    "width": 198,
+    "height": 256
+  },
   "notiz": {
     "width": 185,
+    "height": 256
+  },
+  "papierkorb": {
+    "width": 213,
+    "height": 256
+  },
+  "party": {
+    "width": 184,
     "height": 256
   },
   "schlaeft": {
@@ -71,8 +91,16 @@
     "width": 170,
     "height": 256
   },
+  "verschickt": {
+    "width": 256,
+    "height": 252
+  },
   "wartet": {
     "width": 192,
+    "height": 256
+  },
+  "weihnacht": {
+    "width": 168,
     "height": 256
   },
   "winkt": {
