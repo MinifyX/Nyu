@@ -63,6 +63,20 @@ import { UWU_POSEN } from '@minifyx/nyu/uwu';
 setNyuPoses(UWU_POSEN); // einmal beim Start, vor dem ersten Render
 ```
 
+Wo der Build das private Paket nicht erreicht (ein Server, der aus öffentlichem Quelltext gebaut
+wird), lädt die App die Posen zur Laufzeit aus einem Ordner. Das offizielle Image kopiert dafür im
+privaten CI `assets/` (mit `uwu.json`) nach z. B. `/nyu/`; ein Build ohne diesen Ordner zeigt dann
+einfach keine Nyu, keine Platzhalter und keine kaputten Bilder:
+
+```tsx
+import { loadNyuPoses } from '@uwusuite/design';
+
+loadNyuPoses('/nyu/', { app: 'brief' }); // vor dem ersten Render, ohne await
+```
+
+Die Pose `ordner` (UwUFiles) ist in `@uwusuite/design` 2.1 schon vorgesehen; bis die Datei hier
+liegt, zeigt UwUFiles dort den Platzhalter.
+
 Neue Posen: Quelle nach `assets-src/`, `python scripts/build.py`, dann `python tools/uwu-posen.py`.
 Installiert wird über Git mit Token (`"@minifyx/nyu": "github:MinifyX/Nyu#v0.2.0"`), nie über eine öffentliche Registry.
 

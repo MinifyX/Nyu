@@ -1,0 +1,90 @@
+{
+  "ausweis": {
+    "width": 175,
+    "height": 256
+  },
+  "box": {
+    "width": 256,
+    "height": 248
+  },
+  "brief": {
+    "width": 186,
+    "height": 256
+  },
+  "erschrocken": {
+    "width": 256,
+    "height": 208
+  },
+  "froh": {
+    "width": 256,
+    "height": 214
+  },
+  "glitzer": {
+    "width": 256,
+    "height": 199
+  },
+  "guckt": {
+    "width": 256,
+    "height": 183
+  },
+  "jubelt": {
+    "width": 196,
+    "height": 256
+  },
+  "lampe": {
+    "width": 199,
+    "height": 256
+  },
+  "lupe": {
+    "width": 197,
+    "height": 256
+  },
+  "monitor": {
+    "width": 244,
+    "height": 256
+  },
+  "muede": {
+    "width": 256,
+    "height": 218
+  },
+  "notiz": {
+    "width": 185,
+    "height": 256
+  },
+  "schlaeft": {
+    "width": 234,
+    "height": 256
+  },
+  "schloss": {
+    "width": 183,
+    "height": 256
+  },
+  "spiegel": {
+    "width": 189,
+    "height": 256
+  },
+  "terminal": {
+    "width": 207,
+    "height": 256
+  },
+  "traurig": {
+    "width": 170,
+    "height": 256
+  },
+  "wartet": {
+    "width": 192,
+    "height": 256
+  },
+  "winkt": {
+    "width": 163,
+    "height": 256
+  },
+  "zeigt": {
+    "width": 161,
+    "height": 256
+  },
+  "zwinkert": {
+    "width": 256,
+    "height": 218
+  }
+}
