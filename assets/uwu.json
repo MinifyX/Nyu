@@ -55,6 +55,10 @@
     "width": 256,
     "height": 218
   },
+  "musik": {
+    "width": 236,
+    "height": 256
+  },
   "nacht": {
     "width": 198,
     "height": 256
@@ -72,8 +76,8 @@
     "height": 256
   },
   "schlaeft": {
-    "width": 234,
-    "height": 256
+    "width": 256,
+    "height": 163
   },
   "schloss": {
     "width": 183,

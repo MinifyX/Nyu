@@ -105,6 +105,9 @@ Die Posen und Bögen unter `references/` sind die ursprünglichen gemalten Bilde
 sind am 05.12.2026 mit dem KI-Bildmodell Seedream 5.5 (über ElevenLabs) nach diesen Referenzen erzeugt und per
 Skript freigestellt, ausgerichtet und zerlegt worden. Mund, Sternaugen, Wangenrot und Effekte zeichnet der Code.
 
+Die Posen `schlaeft` (neu, eingerollt) und `musik` (Kopfhörer) in `assets-src/` sind am 19.12.2026 mit dem KI-Bildmodell
+Gemini 3 Pro Image (über ElevenLabs) nach `winkt` und dem Posenbogen erzeugt. Die alte Schlafpose liegt noch unter `references/`.
+
 ### Bekannte Grenzen
 
 - Das Tracking ist mit erfundenen Messpunkten getestet, nicht vor einer echten Kamera. Vorzeichen und Stärke

@@ -29,6 +29,8 @@ import monitor from '../assets/monitor.webp';
 import monitor2x from '../assets/monitor@2x.webp';
 import muede from '../assets/muede.webp';
 import muede2x from '../assets/muede@2x.webp';
+import musik from '../assets/musik.webp';
+import musik2x from '../assets/musik@2x.webp';
 import nacht from '../assets/nacht.webp';
 import nacht2x from '../assets/nacht@2x.webp';
 import notiz from '../assets/notiz.webp';
@@ -83,11 +85,12 @@ export const UWU_POSEN = {
   lupe: { src: lupe, src2x: lupe2x, width: 197, height: 256 },
   monitor: { src: monitor, src2x: monitor2x, width: 244, height: 256 },
   muede: { src: muede, src2x: muede2x, width: 256, height: 218 },
+  musik: { src: musik, src2x: musik2x, width: 236, height: 256 },
   nacht: { src: nacht, src2x: nacht2x, width: 198, height: 256 },
   notiz: { src: notiz, src2x: notiz2x, width: 185, height: 256 },
   papierkorb: { src: papierkorb, src2x: papierkorb2x, width: 213, height: 256 },
   party: { src: party, src2x: party2x, width: 184, height: 256 },
-  schlaeft: { src: schlaeft, src2x: schlaeft2x, width: 234, height: 256 },
+  schlaeft: { src: schlaeft, src2x: schlaeft2x, width: 256, height: 163 },
   schloss: { src: schloss, src2x: schloss2x, width: 183, height: 256 },
   spiegel: { src: spiegel, src2x: spiegel2x, width: 189, height: 256 },
   terminal: { src: terminal, src2x: terminal2x, width: 207, height: 256 },
