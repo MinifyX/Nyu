@@ -107,6 +107,7 @@ Skript freigestellt, ausgerichtet und zerlegt worden. Mund, Sternaugen, Wangenro
 
 Die Posen `schlaeft` (neu, eingerollt) und `musik` (Kopfhörer) in `assets-src/` sind am 19.12.2026 mit dem KI-Bildmodell
 Gemini 3 Pro Image (über ElevenLabs) nach `winkt` und dem Posenbogen erzeugt. Die alte Schlafpose liegt noch unter `references/`.
+Die Pose `herz` (UwUPulse) ist am 22.12.2026 auf demselben Weg entstanden.
 
 ### Bekannte Grenzen
 

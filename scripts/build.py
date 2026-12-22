@@ -15,6 +15,9 @@ SRC, OUT = ROOT / "assets-src", ROOT / "assets"
 SIZE_2X = 512          # longest side of the @2x file, sticker included
 BORDER = 0.035         # border width as a share of the figure's longest side
 MAX_BYTES_2X = 40_000  # target from docs/plan-uwusuite.md
+# Narrow gaps the sticker border would fill with white: left, top, right, bottom as shares of the
+# source image. Only what is transparent in there stays transparent.
+OPEN_GAPS = {"herz": (0.488, 0.74, 0.54, 1.0)}
 
 
 def cut_out(im: Image.Image) -> Image.Image:
@@ -35,8 +38,10 @@ def cut_out(im: Image.Image) -> Image.Image:
     return im
 
 
-def sticker(im: Image.Image) -> Image.Image:
-    im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox())
+def sticker(im: Image.Image, gap: tuple[float, float, float, float] | None = None) -> Image.Image:
+    box = im.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox()
+    full = im.size
+    im = im.crop(box)
     r = max(2, round(max(im.size) * BORDER))
     canvas = Image.new("RGBA", (im.width + 4 * r, im.height + 4 * r), (0, 0, 0, 0))
     canvas.paste(im, (2 * r, 2 * r))
@@ -44,6 +49,12 @@ def sticker(im: Image.Image) -> Image.Image:
     # grow the silhouette by r and round it off; fill holes between limbs smaller than the border
     grown = a.filter(ImageFilter.MaxFilter(2 * r + 1)).filter(ImageFilter.GaussianBlur(r / 3))
     grown = grown.point(lambda v: 255 if v > 110 else 0).filter(ImageFilter.GaussianBlur(0.8))
+    if gap:
+        left, top, right, bottom = (round(share * full[i % 2]) - box[i % 2] + 2 * r for i, share in enumerate(gap))
+        ImageDraw.Draw(grown).rectangle((left, top, right, canvas.height if gap[3] == 1 else bottom), fill=0)
+        # round the corners the cut leaves at the feet
+        grown = grown.filter(ImageFilter.GaussianBlur(r * 0.7)).point(lambda v: 255 if v > 127 else 0)
+        grown = grown.filter(ImageFilter.GaussianBlur(0.8))
     shadow = Image.new("RGBA", canvas.size, (40, 20, 40, 0))
     shadow.putalpha(grown.filter(ImageFilter.GaussianBlur(r / 2)).point(lambda v: v * 0.18))
     white = Image.new("RGBA", canvas.size, (255, 255, 255, 0))
@@ -61,8 +72,14 @@ def main() -> int:
     failed = []
     for src in sorted(SRC.glob("*.webp")):
         im = cut_out(Image.open(src))
+        if gap := OPEN_GAPS.get(src.stem):
+            # no border hides the light fringe in there, so trim it
+            area = tuple(round(share * im.size[i % 2]) for i, share in enumerate(gap))
+            alpha = im.getchannel("A")
+            alpha.paste(alpha.filter(ImageFilter.MinFilter(5)).crop(area), area)
+            im.putalpha(alpha)
         im.thumbnail((SIZE_2X * 1.25, SIZE_2X * 1.25), Image.LANCZOS)  # keeps the filters fast
-        im = sticker(im)
+        im = sticker(im, gap)
         scale = SIZE_2X / max(im.size)
         two = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
         one = two.resize((round(two.width / 2), round(two.height / 2)), Image.LANCZOS)

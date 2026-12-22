@@ -41,7 +41,7 @@ Stand 05.12.2026. Erst wird alles im Nyu-Repo und in UwUSuite-Design fertig, dan
 | loadError | **kein Nyu** (echter Fehler) | – |
 | keys, vault, pair, invite, family, letter, noAccount | Requisit-Pose der App | ja |
 
-Requisit-Posen (je App eine): Box (Suite/Website) · Brief (Mail) · Handspiegel (Mirror) · Notizblatt (Notes) · Schloss (Lock) · Terminal (SSH) · Monitor (RDP) · Ausweis (Auth) · Statuslampe (Status) · Pulse noch offen.
+Requisit-Posen (je App eine): Box (Suite/Website) · Brief (Mail) · Handspiegel (Mirror) · Notizblatt (Notes) · Schloss (Lock) · Terminal (SSH) · Monitor (RDP) · Ausweis (Auth) · Statuslampe (Status) · Herz mit Pulslinie (Pulse).
 
 ## Phasen
 
@@ -61,3 +61,4 @@ Requisit-Posen (je App eine): Box (Suite/Website) · Brief (Mail) · Handspiegel
   - [ ] Zuordnung der Posen festziehen.
   - Hinweis: Die 10 alten Posen sind nur ca. 250 px groß und wirken bei @2x etwas weich. Bei Bedarf hochskalieren oder neu generieren.
 - [x] 12.12.2026: 7 Cameo-Posen für UwUMail (weihnacht, party, nacht, verschickt, papierkorb, freund, kamera), gemini-3.1-flash-image über ElevenLabs nach nyu-bogen + nyu-referenz-winkt, von Lorin ausgewählt; papierkorb ohne Winkehand nachbearbeitet.
+- [x] 22.12.2026: Requisit-Pose `herz` für UwUPulse, gemini-3-pro-image über ElevenLabs nach nyu-bogen + nyu-winkt, von Lorin freigegeben. Der Stickerrand füllt die Lücke zwischen den Beinen nicht (`OPEN_GAPS` in `scripts/build.py`).

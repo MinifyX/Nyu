@@ -17,6 +17,8 @@ import glitzer from '../assets/glitzer.webp';
 import glitzer2x from '../assets/glitzer@2x.webp';
 import guckt from '../assets/guckt.webp';
 import guckt2x from '../assets/guckt@2x.webp';
+import herz from '../assets/herz.webp';
+import herz2x from '../assets/herz@2x.webp';
 import jubelt from '../assets/jubelt.webp';
 import jubelt2x from '../assets/jubelt@2x.webp';
 import kamera from '../assets/kamera.webp';
@@ -79,6 +81,7 @@ export const UWU_POSEN = {
   froh: { src: froh, src2x: froh2x, width: 256, height: 214 },
   glitzer: { src: glitzer, src2x: glitzer2x, width: 256, height: 199 },
   guckt: { src: guckt, src2x: guckt2x, width: 256, height: 183 },
+  herz: { src: herz, src2x: herz2x, width: 204, height: 256 },
   jubelt: { src: jubelt, src2x: jubelt2x, width: 196, height: 256 },
   kamera: { src: kamera, src2x: kamera2x, width: 166, height: 256 },
   lampe: { src: lampe, src2x: lampe2x, width: 199, height: 256 },
