@@ -74,9 +74,6 @@ import { loadNyuPoses } from '@uwusuite/design';
 loadNyuPoses('/nyu/', { app: 'brief' }); // vor dem ersten Render, ohne await
 ```
 
-Die Pose `ordner` (UwUFiles) ist in `@uwusuite/design` 2.1 schon vorgesehen; bis die Datei hier
-liegt, zeigt UwUFiles dort den Platzhalter.
-
 Neue Posen: Quelle nach `assets-src/`, `python scripts/build.py`, dann `python tools/uwu-posen.py`.
 Installiert wird über Git mit Token (`"@minifyx/nyu": "github:MinifyX/Nyu#v0.2.1"`), nie über eine öffentliche Registry.
 
