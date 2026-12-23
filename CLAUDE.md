@@ -1,6 +1,6 @@
 # Nyu-Repo
 
-Privat. Branch `main`. Siehe README.md für Inhalt und Bedienung.
+Öffentlich seit 23.12.2026, ohne Lizenz (alle Rechte vorbehalten, Nyu ist eine Marke von MinifyX). Branch `main`. Siehe README.md für Inhalt und Bedienung.
 
 ## Ziel
 
@@ -31,4 +31,4 @@ Privat. Branch `main`. Siehe README.md für Inhalt und Bedienung.
 
 - Tracking vor einer echten Kamera prüfen und nachstellen (`src/verfolgung/abbildung.ts`).
 - Für kleine Darstellungen in Apps verlustbehaftete, kleinere Teile ausliefern (jetzt 4,6 MB verlustfrei).
-- Die Bilder bleiben privat (Lorin, 05.12.2026) und kommen nie in ein öffentliches Repo oder einen öffentlichen Tarball. Woher die gemalten Posen ursprünglich stammen, ist noch nicht festgehalten; die Rig-Teile sind KI-erzeugt (README „Herkunft der Bilder").
+- Das Repo ist seit 23.12.2026 öffentlich (Lorin), ohne Lizenz. Die Bilder kommen trotzdem nie in ein anderes Repo oder einen öffentlichen Tarball; Apps holen sie beim Build von hier. Woher die gemalten Posen ursprünglich stammen, ist noch nicht festgehalten; die Rig-Teile sind KI-erzeugt (README „Herkunft der Bilder").

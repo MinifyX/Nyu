@@ -56,7 +56,7 @@ System „Bewegung reduzieren" meldet; `'aus'` schaltet Animationen ganz ab.
 ### In einer UwUSuite-App (ohne Rig)
 
 Die UwUSuite zeigt nur die gemalten Posen. Die Komponenten (`<Nyu pose>`, `<NyuScene>`, `<NyuBusy>`)
-kommen aus dem öffentlichen `@uwusuite/design`, die Bilder nur aus diesem privaten Paket:
+kommen aus dem öffentlichen `@uwusuite/design`, die Bilder nur aus diesem Paket:
 
 ```tsx
 import { setNyuPoses } from '@uwusuite/design';
@@ -65,9 +65,9 @@ import { UWU_POSEN } from '@minifyx/nyu/uwu';
 setNyuPoses(UWU_POSEN); // einmal beim Start, vor dem ersten Render
 ```
 
-Wo der Build das private Paket nicht erreicht (ein Server, der aus öffentlichem Quelltext gebaut
+Wo der Build das Paket nicht einbindet (ein Server, der aus öffentlichem Quelltext gebaut
 wird), lädt die App die Posen zur Laufzeit aus einem Ordner. Das offizielle Image kopiert dafür im
-privaten CI `assets/` (mit `uwu.json`) nach z. B. `/nyu/`; ein Build ohne diesen Ordner zeigt dann
+CI `assets/` (mit `uwu.json`) nach z. B. `/nyu/` (Action `nyu-assets` aus UwUSuite-Design, ohne Token); ein Build ohne diesen Ordner zeigt dann
 einfach keine Nyu, keine Platzhalter und keine kaputten Bilder:
 
 ```tsx
@@ -77,7 +77,10 @@ loadNyuPoses('/nyu/', { app: 'brief' }); // vor dem ersten Render, ohne await
 ```
 
 Neue Posen: Quelle nach `assets-src/`, `python scripts/build.py`, dann `python tools/uwu-posen.py`.
-Installiert wird über Git mit Token (`"@minifyx/nyu": "github:MinifyX/Nyu#v0.2.1"`), nie über eine öffentliche Registry.
+Installiert wird über Git (`"@minifyx/nyu": "github:MinifyX/Nyu#v0.3.0"`), nie über eine Registry.
+
+Das Repo ist seit 23.12.2026 öffentlich, aber ohne Lizenz: alle Rechte vorbehalten, Nyu ist eine Marke von MinifyX.
+Die Posen kommen beim Build aus diesem Repo und werden nie in App-Repos eingecheckt.
 
 ### Aufbau
 
