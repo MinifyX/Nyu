@@ -3,6 +3,8 @@
 Nyu ist das Maskottchen von MinifyX: ein Katzenmädchen mit rosa Haaren, lila Schleife, braunem Hoodie mit Herz und rosa Schweif.
 Dieses Repo ist ihr eigenes Zuhause. Hier liegen alle Bilder, das Rig (die Figur aus Einzelteilen) und später das Paket, das Apps einbinden.
 
+> **Öffentlich, aber nicht frei:** Nyu darf man ansehen, aber nicht in eigenen Projekten verwenden. Details in [LICENSE](LICENSE). / *Public, but not free to use: see LICENSE.*
+
 ## Stand
 
 Das Rig ist fertig und läuft im Browser: Nyu als Figur aus 35 Teilen, stufenlos bewegbar über Parameter
